@@ -2,8 +2,7 @@
 # 2.1 Setup React application on Server and Document it on Wiki
 
 
-### React application
-### Pre-requisite  
+### React application Pre-requisite  
 install node v14.17.0 and 6.14.13 on server
 
 ### **Installation**  
