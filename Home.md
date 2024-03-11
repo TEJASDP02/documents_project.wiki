@@ -460,11 +460,11 @@ Note :- Md5 hash passwords are used in security database (md5 musy be used in po
 
 3.Restart PostgreSQL:
 
-    After making changes to pg_hba.conf, restart the PostgreSQL service to apply the changes.
+After making changes to pg_hba.conf, restart the PostgreSQL service to apply the changes.
 
 4.if the issue persist --- Verify JDBC URL:
 
-  Ensure that the JDBC URL in your persistence.xml is correct. The URL should include the correct port, database name, and any other 
+Ensure that the JDBC URL in your persistence.xml is correct. The URL should include the correct port, database name, and any other 
  parameters.
 
 Example persistence.xml properties:
@@ -473,23 +473,29 @@ Example persistence.xml properties:
 <property name="hibernate.connection.driver_class" value="org.postgresql.Driver"/>
 <property name="hibernate.dialect" value="org.hibernate.dialect.PostgreSQLDialect"/>
 
-note:-
+_**Note:-**_
 Make sure that the authentication method in pg_hba.conf matches the method configured in your JDBC URL (md5 above).
 
 
 **queries** executed for changing to md5 authentication from scram-sha
 
 postgres=# SELECT usename,passwd FROM pg_shadow WHERE usename= 'postgres'; 
- usename  |                                                                passwd                                                                 
-----------+---------------------------------------------------------------------------------------------------------------------------------------
- postgres | SCRAM-SHA-256$4096:I50ck4rQEZ0JRW6EKnK+nw==$9xgUF69ZG7+qH+vGwADpvNpGbLZ3i9hVt7eQyVbpRws=:51zU1UxOoBruj2PVhqq38wRdqCCtgoJKR4UTTxmylwY=
+usename  |                                                                passwd      
+| --- | --- |                                                           
+postgres | SCRAM-SHA-256$4096:I50ck4rQEZ0JRW6EKnK+nw==$9xgUF69ZG7+qH+vGwADpvNpGbLZ3i9hVt7eQyVbpRws=:51zU1UxOoBruj2PVhqq38wRdqCCtgoJKR4UTTxmylwY=
+
 (1 row)
 
 postgres=# ALTER USER postgres WITH PASSWORD 'type_passwd_here';
+
 ALTER ROLE
+
 postgres=# SELECT usename,passwd FROM pg_shadow WHERE usename= 'postgres'; 
- usename  |               passwd                
+
+ usename  |               passwd           
+ | --- | --- |    
  postgres | md51e74d60cd6a61654bc3e096f3afc96ed
+
 (1 row)
 
 
@@ -503,6 +509,7 @@ postgres=# SELECT usename,passwd FROM pg_shadow WHERE usename= 'postgres';
 
 # - Connection Settings -
 
+```plaintext
 listen_addresses = '*'			# what IP address(es) to listen on;
 					# comma-separated list of addresses;
 					# defaults to 'localhost'; use '*' for all
@@ -519,10 +526,12 @@ max_connections = 100			# (change requires restart)
 					# (change requires restart)
 #bonjour_name = ''			# defaults to the computer name
 					# (change requires restart)
+```
+
 
 # - TCP settings -
 
-# see "man tcp" for details
+```# see "man tcp" for details
 
 #tcp_keepalives_idle = 0		# TCP_KEEPIDLE, in seconds;
 					# 0 selects the system default
@@ -532,24 +541,25 @@ max_connections = 100			# (change requires restart)
 					# 0 selects the system default
 #tcp_user_timeout = 0			# TCP_USER_TIMEOUT, in milliseconds;
 					# 0 selects the system default
-
+```
 # - Authentication -
 
-#authentication_timeout = 1min		# 1s-600s
+``` #authentication_timeout = 1min		# 1s-600s
 password_encryption = md5      # md5 or scram-sha-256 --- this must be set accd to requirement  
 #db_user_namespace = off
 
 # GSSAPI using Kerberos
 #krb_server_keyfile = 'FILE:${sysconfdir}/krb5.keytab'
 #krb_caseins_users = off
-
+```
 
 
 
 ### use below configuration for SSL 
 1. create .crt and .key file and upload on the server and specify here
-# - SSL -
+### - SSL -
 
+```
 #ssl = off
 #ssl_ca_file = ''
 #ssl_cert_file = 'server.crt'
@@ -563,17 +573,16 @@ password_encryption = md5      # md5 or scram-sha-256 --- this must be set accd 
 #ssl_dh_params_file = ''
 #ssl_passphrase_command = ''
 #ssl_passphrase_command_supports_reload = off
+```
 
-
-**how to take dump of DB **
+**how to take dump of DB**
 
 database pg_dump
 
 pg_dump -U postgres -h localhost -d aurorads0003 -F c -f aurorads0003.dump
 Password: 
 
-
-**restore of DB **
+**restore of DB**
 
 database pg_dump
 
