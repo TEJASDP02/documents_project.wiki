@@ -567,7 +567,7 @@ password_encryption = md5      # md5 or scram-sha-256 --- this must be set accd 
 
 **how to take dump of DB **
 
-dataase pg_dump
+database pg_dump
 
 pg_dump -U postgres -h localhost -d aurorads0003 -F c -f aurorads0003.dump
 Password: 
@@ -575,7 +575,7 @@ Password:
 
 **restore of DB **
 
-dataase pg_dump
+database pg_dump
 
 pg_restore -U postgres -h localhost -d aurorads0003 -F c -c -v -f aurorads0003.dump
 Password: 
