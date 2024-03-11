@@ -38,9 +38,7 @@ Type "help" for help.
 CREATE DATABASE
 
 postgres=# \l
-```
 
-``` 
                              List of databases
     Name     |  Owner   | Encoding | Collate | Ctype |   Access privileges   
 -------------+----------+----------+---------+-------+-----------------------
@@ -51,13 +49,12 @@ postgres=# \l
  template1   | postgres | UTF8     | en_IN   | en_IN | =c/postgres          +
              |          |          |         |       | postgres=CTc/postgres
 (4 rows)
-```
 
-```postgres=# \q
+postgres=# \q
 postgres@user:~$ exit
 logout
 ```
-## **access DB on server** 
+## **Access DB on server** 
 
 ```
 sudo -i -u postgres psql
@@ -367,10 +364,8 @@ Type "help" for help.
 postgres=# create database aurorads003;
 CREATE DATABASE
 postgres=# \l
-```
-
-
-```                        List of databases
+           
+           List of databases
     Name     |  Owner   | Encoding | Collate | Ctype |   Access privileges   
 -------------+----------+----------+---------+-------+-----------------------
  aurorads003 | postgres | UTF8     | en_IN   | en_IN | 
@@ -381,13 +376,13 @@ postgres=# \l
              |          |          |         |       | postgres=CTc/postgres
 
 (4 rows)
-```
-```postgres=# \q
+
+postgres=# \q
 postgres@user:~$ exit
 logout
 ```
 
-**access DB on server** 
+**Access DB on server** 
 ```
 sudo -i -u postgres psql
 passwd  *******
