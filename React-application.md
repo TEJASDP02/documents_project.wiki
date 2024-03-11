@@ -181,7 +181,7 @@ npm ERR! A complete log of this run can be found in:
 npm ERR! /root/.npm/_logs/2024-02-15T18_45_24_461Z-debug.log
 ```
 
-**solutions :**   
+_**solutions :**_     
 _**Note:**_ use develop branch, then this error will not come 
 
 vim NavBar.js ---- setup.svn not found
